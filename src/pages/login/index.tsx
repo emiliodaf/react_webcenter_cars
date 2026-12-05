@@ -18,7 +18,8 @@ export function Login() {
       <form className='bg-white max-w-xl w-full rounded-lg'>
         <Input type="email" 
                placeholder="Digite seu e-mail" 
-               name="email"/>
+               name="email"
+               />
 
         </form>
          
