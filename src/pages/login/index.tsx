@@ -11,16 +11,21 @@ const schema = z.object({
   password: z.string().nonempty("o campo password é obrigatório")
 })
 
-type ForData = z.infer<typeof schema>
+type FormData = z.infer<typeof schema>
 
 
 
 export function Login() {
 
-  const {} = useForm<ForData>({
-    resolver: zodResolver(schema),
-    mode: "onChange"
-  })
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+  resolver: zodResolver(schema),
+  mode: "onChange"
+})
+
+
+  function onSubmit(data: FormData){
+    console.log(data);
+  }
  
   return (
   <Container>
@@ -32,10 +37,16 @@ export function Login() {
        />
      </Link>
 
-      <form className='bg-white max-w-xl w-full rounded-lg'>
+      <form className='bg-white max-w-xl w-full rounded-lg'
+            onSubmit={handleSubmit(onSubmit)}
+            >
+
+
         <Input type="email" 
                placeholder="Digite seu e-mail" 
                name="email"
+               error={errors.email?.message}
+               register={register}
                />
 
         </form>
